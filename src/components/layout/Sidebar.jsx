@@ -1,15 +1,5 @@
 import { NavLink } from 'react-router-dom';
-
-const NAV_ITEMS = [
-  { code: '01', label: 'Control Tower', to: '/control-tower' },
-  { code: '02', label: 'Data Intake', to: '/data-intake' },
-  { code: '03', label: 'Forecast', to: '/forecast' },
-  { code: '04', label: 'Risk Center', to: '/risk-center' },
-  { code: '05', label: 'Action Queue', to: '/action-queue' },
-  { code: '06', label: 'Simulator', to: '/simulator' },
-  { code: '07', label: 'Suppliers', to: '/suppliers' },
-  { code: '08', label: 'Reports', to: '/reports' },
-];
+import { NAV_ITEMS } from '../../navigation.js';
 
 export default function Sidebar() {
   return (

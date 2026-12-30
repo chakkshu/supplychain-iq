@@ -42,6 +42,11 @@ function collectForecasts(forecasts = {}) {
       unitCost: meta.unitCost,
       price: meta.price,
       leadTimeDays: meta.leadTimeDays,
+      lower: meta.lower,
+      upper: meta.upper,
+      drivers: meta.drivers,
+      history: meta.history,
+      historyDates: meta.historyDates,
     });
   };
   if (Array.isArray(forecasts)) {
@@ -122,9 +127,17 @@ function evaluate(baseInputs, scenario) {
     : [];
 
   const baseSupplierScores = Array.isArray(baseInputs.risks?.suppliers) ? baseInputs.risks.suppliers : [];
-  const supplierScores = orders.length > 0
-    ? Object.entries(scoreSupplier(orders)).map(([key, value]) => ({ [key]: value })).reduce((acc, item) => ({ ...acc, ...item }), {})
-    : {};
+  const ordersBySupplier = new Map();
+  orders.forEach((order) => {
+    const name = order.supplier ?? order.supplierName ?? order.name;
+    if (!name) return;
+    if (!ordersBySupplier.has(name)) ordersBySupplier.set(name, []);
+    ordersBySupplier.get(name).push(order);
+  });
+  const supplierScores = {};
+  ordersBySupplier.forEach((list, name) => {
+    supplierScores[name] = scoreSupplier(list);
+  });
   const suppliers = (Array.isArray(baseInputs.suppliers) ? baseInputs.suppliers : []).map((supplier) => {
     const base = supplierScores[supplier.supplier] ?? baseSupplierScores.find((item) => item.supplier === supplier.supplier) ?? {};
     const delayPenalty = scenario.supplierDelayDays * 4;

@@ -27,14 +27,20 @@ const ZONES = [
   { from: 75, to: 100, strokeClass: 'stroke-status-ok' },
 ];
 
-export default function RadialGauge({ value = 0, label = 'Index' }) {
+export default function RadialGauge({ value = 0, label = 'Index', source, size = 'md' }) {
   const clamped = Math.min(100, Math.max(0, Number(value) || 0));
   const valueAngle = angleForPercent(clamped);
   const activeZone = ZONES.find((zone) => clamped >= zone.from && clamped <= zone.to) ?? ZONES[0];
+  const dimension = size === 'sm' ? 'h-20 w-20' : 'h-48 w-48';
 
   return (
-    <div className="flex flex-col items-center">
-      <svg viewBox="0 0 200 200" className="h-48 w-48" role="img" aria-label={`${label}: ${Math.round(clamped)}%`}>
+    <div
+      className="group relative flex flex-col items-center"
+      title={source}
+      tabIndex={0}
+      aria-label={`${label}: ${Math.round(clamped)}%. Source: ${source ?? label}`}
+    >
+      <svg viewBox="0 0 200 200" className={dimension} role="img" aria-label={`${label}: ${Math.round(clamped)}%`}>
         {ZONES.map((zone) => (
           <path
             key={zone.from}
@@ -90,6 +96,14 @@ export default function RadialGauge({ value = 0, label = 'Index' }) {
           {label}
         </text>
       </svg>
+      {source && (
+        <span
+          role="tooltip"
+          className="pointer-events-none absolute bottom-full z-50 hidden w-64 border border-edge bg-bg-elevated p-2 text-left font-body text-xs normal-case leading-snug text-text-secondary shadow-elevated group-hover:block group-focus-within:block"
+        >
+          {source}
+        </span>
+      )}
     </div>
   );
 }

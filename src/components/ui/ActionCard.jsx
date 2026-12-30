@@ -36,18 +36,41 @@ export default function ActionCard({ action = {}, onApprove, onDismiss }) {
 
       <div className="flex min-w-0 flex-1 flex-col gap-3 p-4">
         <div>
-          <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-primary">
-            {action.title ?? 'Pending action'}
-          </h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-primary">
+              {action.title ?? 'Pending action'}
+            </h3>
+            {action.status && action.status !== 'pending' && (
+              <span className="border border-edge bg-bg-elevated px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-status-okText">
+                {action.status}
+              </span>
+            )}
+          </div>
           <p className="mt-1 text-sm text-text-secondary">{action.detail ?? 'No detail provided.'}</p>
+          {typeof action.quantity === 'number' && (
+            <p
+              className="mt-1 font-mono text-xs text-text-muted"
+              title="Recommended quantity in units, including 15% safety stock for reorders."
+            >
+              {action.quantity} units ⓘ
+            </p>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="font-display text-xs uppercase tracking-widest text-text-muted">Impact estimate</div>
+          <div className="group relative" title={action.source ?? 'Modeled financial impact of the action in USD, computed by generateActions.'}>
+            <div className="font-display text-xs uppercase tracking-widest text-text-muted">Impact estimate ⓘ</div>
             <div className="font-mono text-lg font-bold text-accent">
               {formatImpact(action.impact, action.impactUnit)}
             </div>
+            {action.source && (
+              <span
+                role="tooltip"
+                className="pointer-events-none absolute bottom-full left-0 z-50 hidden w-64 border border-edge bg-bg-elevated p-2 font-body text-xs normal-case leading-snug text-text-secondary shadow-elevated group-hover:block group-focus-within:block"
+              >
+                {action.source}
+              </span>
+            )}
           </div>
           <div className="flex items-center gap-2">
             <button

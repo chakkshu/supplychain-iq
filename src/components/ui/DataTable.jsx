@@ -55,6 +55,7 @@ export default function DataTable({ columns = [], rows = [] }) {
                       : 'descending'
                     : undefined
                 }
+                title={column.source}
                 className={`p-3 font-display text-xs font-semibold uppercase tracking-widest text-text-secondary ${
                   column.align === 'right' ? 'text-right' : ''
                 }`}
@@ -83,6 +84,7 @@ export default function DataTable({ columns = [], rows = [] }) {
               {columns.map((column, colIndex) => (
                 <td
                   key={column.key}
+                  title={column.source}
                   className={`p-3 ${column.mono ? 'font-mono' : ''} ${
                     column.align === 'right' ? 'text-right' : ''
                   } ${colIndex === 0 ? `border-l-4 ${SEVERITY_STRIPE[row.severity] ?? 'border-l-transparent'}` : ''} ${
