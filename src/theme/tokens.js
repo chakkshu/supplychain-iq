@@ -1,5 +1,5 @@
-// Single source of truth for colors, typography, spacing, and motion.
-// All hex values live here; components and Tailwind reference these tokens.
+// Single source of truth for colors, typography, spacing, shadows, and glows.
+// All color values live here; components and Tailwind reference these tokens.
 
 export const colors = {
   bg: {
@@ -63,9 +63,23 @@ export const radii = {
   control: '2px',
 };
 
+export const shadows = {
+  panel: `0 8px 24px rgba(0, 0, 0, 0.45)`,
+  elevated: `0 12px 32px rgba(0, 0, 0, 0.6)`,
+  inset: `inset 0 1px 0 ${colors.bg.edge}`,
+};
+
+export const glows = {
+  ok: `0 0 6px ${colors.status.ok}, 0 0 14px ${colors.status.ok}`,
+  warning: `0 0 6px ${colors.status.warning}, 0 0 14px ${colors.status.warning}`,
+  critical: `0 0 6px ${colors.status.critical}, 0 0 16px ${colors.status.critical}`,
+  offline: `0 0 2px ${colors.text.muted}`,
+  accent: `0 0 8px ${colors.accent.DEFAULT}, 0 0 20px ${colors.accent.DEFAULT}`,
+};
+
 export const motion = {
   fast: 0.15,
   normal: 0.25,
 };
 
-export default { colors, fonts, spacing, radii, motion };
+export default { colors, fonts, spacing, radii, shadows, glows, motion };
