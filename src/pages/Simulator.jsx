@@ -79,48 +79,50 @@ export default function Simulator() {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
-        <Panel title="Scenario levers" code="SM-01" subtitle="Drag a slider to stress-test the network">
-          <div className="space-y-6">
-            {SLIDERS.map((lever) => (
-              <div key={lever.key} title={lever.source}>
-                <div className="flex items-center justify-between gap-2">
-                  <label
-                    htmlFor={`slider-${lever.key}`}
-                    className="font-display text-sm font-semibold uppercase tracking-wider text-text-secondary"
-                  >
-                    {lever.label} ⓘ
-                  </label>
-                  <InfoNumber
+      <div className="grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] gap-6 w-full">
+        <div className="min-w-0 self-start">
+          <Panel title="Scenario levers" code="SM-01" subtitle="Drag a slider to stress-test the network">
+            <div className="space-y-6">
+              {SLIDERS.map((lever) => (
+                <div key={lever.key} title={lever.source}>
+                  <div className="flex items-center justify-between gap-2">
+                    <label
+                      htmlFor={`slider-${lever.key}`}
+                      className="font-display text-sm font-semibold uppercase tracking-wider text-text-secondary"
+                    >
+                      {lever.label} ⓘ
+                    </label>
+                    <InfoNumber
+                      value={scenario[lever.key]}
+                      unit={lever.unit}
+                      source={lever.source}
+                      showInfo={false}
+                      className="font-mono text-sm font-bold text-accent"
+                    />
+                  </div>
+                  <input
+                    id={`slider-${lever.key}`}
+                    type="range"
+                    min={lever.min}
+                    max={lever.max}
+                    step={lever.step}
                     value={scenario[lever.key]}
-                    unit={lever.unit}
-                    source={lever.source}
-                    showInfo={false}
-                    className="font-mono text-sm font-bold text-accent"
+                    onChange={(event) => setScenario({ [lever.key]: Number(event.target.value) })}
+                    className="mt-2 w-full accent-accent"
                   />
+                  <div className="flex justify-between font-mono text-[10px] text-text-muted">
+                    <span>{lever.min} {lever.unit}</span>
+                    <span>{lever.max} {lever.unit}</span>
+                  </div>
                 </div>
-                <input
-                  id={`slider-${lever.key}`}
-                  type="range"
-                  min={lever.min}
-                  max={lever.max}
-                  step={lever.step}
-                  value={scenario[lever.key]}
-                  onChange={(event) => setScenario({ [lever.key]: Number(event.target.value) })}
-                  className="mt-2 w-full accent-accent"
-                />
-                <div className="flex justify-between font-mono text-[10px] text-text-muted">
-                  <span>{lever.min} {lever.unit}</span>
-                  <span>{lever.max} {lever.unit}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Panel>
+              ))}
+            </div>
+          </Panel>
+        </div>
 
-        <div className="space-y-6">
-          <div className="grid gap-6 md:grid-cols-[240px_1fr]">
-            <Panel title="Live stockout gauge" code="SM-02">
+        <div className="space-y-6 min-w-0">
+          <div className="grid gap-6 xl:grid-cols-[240px_minmax(0,1fr)]">
+            <Panel title="Live stockout gauge" code="SM-02" className="min-w-0">
               <RadialGauge
                 value={scenarioStockoutPct}
                 label="Stockout risk"
@@ -146,7 +148,7 @@ export default function Simulator() {
               )}
             </Panel>
 
-            <Panel title="Profit comparison" code="SM-03" subtitle="14-day expected gross margin less expiry waste and transfer cost">
+            <Panel title="Profit comparison" code="SM-03" subtitle="14-day expected gross margin less expiry waste and transfer cost" className="min-w-0">
               <div className="grid gap-4 sm:grid-cols-3">
                 {compare && (
                   <div className="border-l-2 border-chart-stock bg-bg-elevated p-3" title="Baseline 14-day expected profit.">
