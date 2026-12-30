@@ -22,20 +22,6 @@ export const DEFAULT_SCENARIO = {
   promoIntensity: 0,
 };
 
-const EMPTY_SUMMARY = {
-  kpis: [],
-  actionView: [],
-  activeImpact: 0,
-  approvedImpact: 0,
-  wasteAvoided: 0,
-  serviceLevel: 100,
-  branchHeatmap: [],
-  stockoutRows: [],
-  expiryRows: [],
-  supplierRows: [],
-  imbalanceRows: [],
-};
-
 function createSampleBundle() {
   const dataset = generateSampleData();
   const cleaned = cleanDataset(dataset);

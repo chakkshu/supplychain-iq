@@ -28,7 +28,7 @@ export default function DataTable({ columns = [], rows = [] }) {
       if (typeof left === 'number' && typeof right === 'number') return (left - right) * factor;
       return String(left ?? '').localeCompare(String(right ?? '')) * factor;
     });
-  }, [columns, rows, sortKey, sortDirection]);
+  }, [rows, sortKey, sortDirection]);
 
   const toggleSort = (key) => {
     if (sortKey === key) {

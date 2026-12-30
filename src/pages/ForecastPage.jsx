@@ -10,7 +10,6 @@ import StatusBadge from '../components/StatusBadge.jsx';
 
 export default function ForecastPage() {
   const {
-    branches,
     skus,
     selectedBranch,
     selectedSku,
