@@ -1,12 +1,62 @@
 // Pure CSV import/export helpers built on PapaParse. No React imports.
 import Papa from 'papaparse';
+import { detectFileType, suggestColumnMapping } from './schema.js';
+
+function emptyParseResult(errors = []) {
+  return {
+    rows: [],
+    headers: [],
+    rowCount: 0,
+    detectedColumns: {},
+    detectedFileType: null,
+    errors,
+  };
+}
+
+export function parseCsv(text, fileType) {
+  const source = String(text ?? '');
+  if (!source.trim()) return emptyParseResult(['Empty CSV file']);
+
+  try {
+    const result = Papa.parse(source, {
+      header: true,
+      skipEmptyLines: 'greedy',
+      transformHeader: (header) => header.trim(),
+    });
+
+    const headers = (result.meta && result.meta.fields) || [];
+    const detectedFileType =
+      fileType && ['sales', 'inventory', 'suppliers', 'calendar'].includes(fileType)
+        ? fileType
+        : detectFileType(headers);
+    const detectedColumns = detectedFileType
+      ? suggestColumnMapping(headers, detectedFileType)
+      : {};
+
+    return {
+      rows: Array.isArray(result.data) ? result.data : [],
+      headers,
+      rowCount: Array.isArray(result.data) ? result.data.length : 0,
+      detectedColumns,
+      detectedFileType,
+      errors: (result.errors || []).map((error) => `Row ${(error.row ?? 0) + 2}: ${error.message}`),
+    };
+  } catch (error) {
+    return emptyParseResult([`CSV parse failure: ${error.message}`]);
+  }
+}
 
 export function parseInventoryCsv(text) {
-  const result = Papa.parse(String(text ?? ''), {
-    header: true,
-    skipEmptyLines: true,
-    transformHeader: (header) => header.trim().toLowerCase(),
-  });
+  let result;
+  try {
+    result = Papa.parse(String(text ?? ''), {
+      header: true,
+      skipEmptyLines: true,
+      transformHeader: (header) => header.trim().toLowerCase(),
+    });
+  } catch (error) {
+    return { rows: [], errors: [`CSV parse failure: ${error.message}`] };
+  }
 
   const rows = [];
   const errors = [];
@@ -38,3 +88,5 @@ export function toInventoryCsv(rows = []) {
     }))
   );
 }
+
+export default parseCsv;
